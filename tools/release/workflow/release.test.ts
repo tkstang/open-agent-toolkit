@@ -174,7 +174,7 @@ test('repacks in order and skips an existing version on retry without resolving 
 for (const [failure, diagnostic] of [
   ['pack', /pnpm --filter failed/],
   ['empty', /Expected one archive/],
-  ['lookup', /Could not determine/],
+  ['lookup', /Could not determine.*exit 1, E401/],
   ['publish', /npm publish failed/],
 ] as const) {
   test(`stops and removes temporary archives on ${failure} failure`, (t) => {

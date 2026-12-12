@@ -16,11 +16,21 @@ function alreadyPublished(spec: string, version: string): boolean {
   try {
     response = JSON.parse(result.stdout);
   } catch {
-    throw new Error(`Invalid npm view response for ${spec}`);
+    throw new Error(
+      `Invalid npm view response for ${spec} (exit ${result.status})`,
+    );
   }
   if (result.status === 0 && response === version) return true;
-  if (result.status !== 0 && response?.error?.code === 'E404') return false;
-  throw new Error(`Could not determine whether ${spec} exists on npm`);
+  const code = response?.error?.code;
+  if (result.status !== 0 && code === 'E404') return false;
+  // Keep registry-provided prose and credentials out of CI logs.
+  const detail =
+    typeof code === 'string' && /^E[A-Z0-9_]{1,32}$/.test(code)
+      ? `, ${code}`
+      : '';
+  throw new Error(
+    `Could not determine whether ${spec} exists on npm (exit ${result.status}${detail})`,
+  );
 }
 
 assert(process.env.GITHUB_REF === 'refs/heads/main', 'Publish only from main');

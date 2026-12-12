@@ -38,9 +38,9 @@
   "devDependencies": {
     "@commitlint/cli": "^19.8.1",
     "@commitlint/config-conventional": "^19.8.1",
+    "@oat/node24-types": "npm:@types/node@24.19.5",
     "@playwright/test": "^1.51.1",
     "@types/node": "^22.10.0",
-    "@types/node24": "npm:@types/node@24.19.5",
     "lint-staged": "^15.2.11",
     "oxfmt": "^0.36.0",
     "oxlint": "^1.51.0",

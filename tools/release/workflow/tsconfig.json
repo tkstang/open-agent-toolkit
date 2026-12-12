@@ -7,7 +7,7 @@
     "erasableSyntaxOnly": true,
     "noEmit": true,
     "incremental": false,
-    "types": ["node24"],
+    "types": ["@oat/node24-types"],
     "paths": {}
   },
   "include": ["*.ts"],

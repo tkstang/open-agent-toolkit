@@ -14,15 +14,15 @@ importers:
       '@commitlint/config-conventional':
         specifier: ^19.8.1
         version: 19.8.1
+      '@oat/node24-types':
+        specifier: npm:@types/node@24.19.5
+        version: '@types/node@24.19.5'
       '@playwright/test':
         specifier: ^1.51.1
         version: 1.59.1
       '@types/node':
         specifier: ^22.10.0
         version: 22.19.7
-      '@types/node24':
-        specifier: npm:@types/node@24.19.5
-        version: '@types/node@24.19.5'
       lint-staged:
         specifier: ^15.2.11
         version: 15.5.2
