@@ -54,6 +54,9 @@ jobs:
           npm -v
           pnpm -v
 
+      - name: Test native release helpers before install
+        run: pnpm release:test-workflow
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
