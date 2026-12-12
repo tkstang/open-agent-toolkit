@@ -30,5 +30,8 @@ if (tool === 'pnpm') {
   assert.equal(command, 'publish');
   assert.equal(name, '--access');
   assert.equal(args[0], 'public');
-  if (process.env.FAIL === 'publish') process.exit(1);
+  if (process.env.FAIL === 'publish') {
+    console.error('npm error E403 publication denied');
+    process.exit(1);
+  }
 }

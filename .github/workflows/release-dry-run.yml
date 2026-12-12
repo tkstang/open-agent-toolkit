@@ -31,6 +31,7 @@ jobs:
 
     steps:
       # Dry-run workflow contract:
+      # - test the native release helpers before installing dependencies
       # - install dependencies
       # - build the publishable workspace packages
       # - run pnpm release:validate to pack and inspect all five packages without npm auth

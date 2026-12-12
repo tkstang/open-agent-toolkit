@@ -14,8 +14,8 @@ const publishOrder = [
 export function run(command: string, args: string[]): string {
   const result = spawnSync(command, args, {
     encoding: 'utf8',
-    // npm can list every bundled asset during publication.
-    maxBuffer: 20 * 1024 * 1024,
+    // Capture Git values only. Stream pack and publish logs without a buffer limit.
+    stdio: ['ignore', command === 'git' ? 'pipe' : 'inherit', 'inherit'],
   });
   if (result.error) throw result.error;
   if (result.status !== 0) {
@@ -23,7 +23,7 @@ export function run(command: string, args: string[]): string {
       `${command} ${args[0]} failed (${result.signal ?? result.status})`,
     );
   }
-  return result.stdout.trim();
+  return result.stdout?.trim() ?? '';
 }
 
 export function releaseTag(): string {

@@ -96,9 +96,15 @@ function candidate(t: TestContext) {
 
 test('manual resolution appends only existing literal tags', (t) => {
   const repo = candidate(t);
-  for (const tag of ['1.2.3', 'v1.2.4', 'v1.2.3^', 'v1.2.3\nother=value']) {
+  for (const [tag, diagnostic] of [
+    ['1.2.3', /Expected a release tag/],
+    ['v1.2.4', /git rev-parse failed/],
+    ['v1.2.3^', /git check-ref-format failed/],
+    ['v1.2.3\nother=value', /git check-ref-format failed/],
+  ] as const) {
     const result = repo.invoke('resolve-tag.ts', { RELEASE_TAG: tag });
     assert.equal(result.status, 1, tag);
+    assert.match(result.stderr, diagnostic);
   }
   const result = repo.invoke('resolve-tag.ts');
   assert.equal(result.status, 0, result.stderr);
@@ -177,7 +183,11 @@ for (const [failure, diagnostic] of [
     assert.equal(result.status, 1);
     assert.match(result.stderr, diagnostic);
     assert.doesNotMatch(repo.calls(), /docs-transforms/);
-    if (failure !== 'publish') assert.doesNotMatch(repo.calls(), /npm publish/);
+    if (failure === 'publish') {
+      assert.match(result.stderr, /E403 publication denied/);
+    } else {
+      assert.doesNotMatch(repo.calls(), /npm publish/);
+    }
     assert.deepEqual(
       readdirSync(repo.cwd).filter((name) => name.startsWith('oat-publish-')),
       [],
