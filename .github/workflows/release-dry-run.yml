@@ -31,6 +31,7 @@ jobs:
 
     steps:
       # Dry-run workflow contract:
+      # - test the native release helpers before installing dependencies
       # - install dependencies
       # - build the publishable workspace packages
       # - run pnpm release:validate to pack and inspect all five packages without npm auth
@@ -53,6 +54,9 @@ jobs:
           node -v
           npm -v
           pnpm -v
+
+      - name: Test native release helpers before install
+        run: pnpm release:test-workflow
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile

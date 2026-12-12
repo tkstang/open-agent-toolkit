@@ -21,7 +21,7 @@
 - `pnpm build:docs` - Build the docs site and its dependencies
 - `pnpm lint` - Lint code using oxlint
 - `pnpm format` - Check formatting (oxfmt --check); use `pnpm format:fix` to auto-fix
-- `pnpm type-check` - TypeScript type checking across all packages
+- `pnpm type-check` - Check the native release helpers and their tests separately, then type-check the workspace packages
 - `pnpm test` - Run every workspace test with a default two-worker CLI budget. Override `VITEST_MAX_WORKERS` deliberately for that package; Turbo forwards and hashes it only for CLI tests. Assertions and timeouts are unchanged.
 - `pnpm worktree:validate` - Require a clean tree and run package builds, lint, type checks, formatting and tests. Run `pnpm build:docs` separately; CI also checks release and skill-version contracts. The qualified docs test task builds upstream packages without its own production build, avoiding asset regeneration during CLI tests.
 
@@ -32,6 +32,12 @@
 - `pnpm run cli -- <command> [options]` - Execute specific OAT CLI commands during local testing
 - CI and path-scoped Release Dry Run run for ready PRs targeting `main`, including `ready_for_review` and subsequent code updates. Draft PRs skip jobs before runner allocation. Main-push CI and manual release dry runs remain available; local checks are unchanged. New CI verification cancels earlier CI runs only for the same ready PR. Draft events and main pushes use isolated groups. Release workflow concurrency is unchanged.
 - After creating or switching to a worktree, run `pnpm run worktree:init` before using the CLI workflow.
+
+### GitHub Actions
+
+Keep triggers, permissions and job dependencies in YAML. Put release decisions in `tools/release/workflow/` using Node built-ins and explicit `.ts` imports. Read [Writing GitHub Actions with TypeScript](obsidian://open?file=03%20-%20Areas/Engineering/Conventions/CI/Writing%20GitHub%20Actions%20with%20TypeScript.md) or the [Foundations convention](https://github.com/tkstang/foundations/blob/main/conventions/git-ci-release.md#external-typescript-workflow-logic). Workflow maintainers verify new action SHAs against upstream tags and update the adjacent version comments.
+
+Run `actionlint` and `pnpm type-check`, then run `pnpm release:test-workflow` on Node 24. Keep the app on the `.nvmrc` baseline. Use disposable Git and registry fixtures for release tests. Never run the publishing entry point against a live registry for verification. Keep helpers at `github.workflow_sha` and publish only the validated candidate SHA.
 
 ### Web Retrieval Convention
 

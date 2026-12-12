@@ -98,12 +98,24 @@ Full documentation lives on the docs site:
 
 ### Release candidate verification
 
-The Release workflow validates the exact selected tag before publication: it must
-resolve to the checked-out commit and be reachable from `origin/main`. Checks,
-types, tests and docs build run on the `.nvmrc` baseline with forced Turbo execution.
-Publication checks out the validated commit SHA, rather than resolving a mutable
-tag again, and retains its independent build and package/archive validation. PR success does not stand
-in for this tagged-candidate gate.
+Run manual releases from `main` with an existing tag such as `v0.1.21`.
+Deploy Docs also requires `main`, including for manual runs. Pushes to `main`
+retain automatic tagging for lockstep version changes.
+
+Release checks out the workflow's own revision beside the tagged source, so
+older tags can use the current release helpers. Before installing dependencies,
+it verifies that the tag points to the checked-out commit, the commit is on
+`origin/main`, and all five package versions match. Checks, type checks, tests
+and the docs build run on the candidate's `.nvmrc` baseline with forced Turbo
+execution. The Node 24 publish job checks out the validated SHA, rebuilds and
+validates the archives, then repacks each package in dependency order. Retries
+skip versions already on npm. Only an explicit npm `E404` permits a new publish
+attempt. Other registry errors stop the run.
+
+Run `pnpm type-check` for the dedicated [release helper configuration](tools/release/workflow/tsconfig.json).
+On Node 24, run `pnpm release:test-workflow` for the offline Git and package
+manager tests. Release Dry Run runs them before dependency installation. PR
+checks do not exercise OIDC or replace validation of the tagged commit.
 
 ### CLI test worker budget
 
